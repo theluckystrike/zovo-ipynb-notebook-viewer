@@ -1,0 +1,282 @@
+{
+  "name": "zovo-ipynb-notebook-viewer",
+  "displayName": "Jupyter Notebook .ipynb View",
+  "description": "Inspect Jupyter .ipynb notebooks offline in VS Code without a Python kernel: cells, markdown, outputs, execution order and secret hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-ipynb-notebook-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-ipynb-notebook-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-ipynb-notebook-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "jupyter",
+    "ipynb",
+    "notebook",
+    "python",
+    "data-science",
+    "ml",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-ipynbview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-ipynbview.viewer",
+        "displayName": "Jupyter Notebook .ipynb View",
+        "selector": [
+          { "filenamePattern": "*.ipynb" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoIpynbview.openWith",
+        "title": "Open in Jupyter Notebook .ipynb View",
+        "category": "Jupyter Notebook .ipynb View",
+        "icon": "$(notebook)"
+      },
+      {
+        "command": "zovoIpynbview.openSample",
+        "title": "Open the Sample analysis.ipynb",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.auditNotebook",
+        "title": "Audit notebook secrets & order (Pro, 1 free try)",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.diffNotebooks",
+        "title": "Compare two Jupyter notebooks (Pro, 1 free try)",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.exportNotebookReport",
+        "title": "Export notebook cell report (Pro, 1 free try)",
+        "category": "Jupyter Notebook .ipynb View"
+      },
+      {
+        "command": "zovoIpynbview.zovoPro.auditNotebook",
+        "title": "Zovo Pro: Audit notebook secrets & order"
+      },
+      {
+        "command": "zovoIpynbview.zovoPro.diffNotebooks",
+        "title": "Zovo Pro: Compare two Jupyter notebooks"
+      },
+      {
+        "command": "zovoIpynbview.zovoPro.exportNotebookReport",
+        "title": "Zovo Pro: Export notebook cell report"
+      },
+      {
+        "command": "zovoIpynbview.zovoTitle.auditNotebook",
+        "title": "Zovo Pro: Audit notebook secrets & order"
+      },
+      {
+        "command": "zovoIpynbview.zovoTitle.diffNotebooks",
+        "title": "Zovo Pro: Compare two Jupyter notebooks"
+      },
+      {
+        "command": "zovoIpynbview.zovoTitle.exportNotebookReport",
+        "title": "Zovo Pro: Export notebook cell report"
+      },
+      {
+        "command": "zovoIpynbview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoIpynbview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoIpynbview.zovoTitle.auditNotebook",
+          "when": "activeCustomEditorId == 'zovo-ipynbview.viewer' && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoIpynbview.zovoTitle.diffNotebooks",
+          "when": "activeCustomEditorId == 'zovo-ipynbview.viewer' && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoIpynbview.zovoTitle.exportNotebookReport",
+          "when": "activeCustomEditorId == 'zovo-ipynbview.viewer' && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoIpynbview.openWith",
+          "when": "resourceFilename =~ /\\.ipynb$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoIpynbview.zovoPro.auditNotebook",
+          "when": "resourceFilename =~ /\\.ipynb$/i && !explorerResourceIsFolder && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoIpynbview.zovoPro.diffNotebooks",
+          "when": "resourceFilename =~ /\\.ipynb$/i && !explorerResourceIsFolder && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoIpynbview.zovoPro.exportNotebookReport",
+          "when": "resourceFilename =~ /\\.ipynb$/i && !explorerResourceIsFolder && config.zovoIpynbview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoIpynbview.auditNotebook", "when": "config.zovoIpynbview.showProTools" },
+        { "command": "zovoIpynbview.diffNotebooks", "when": "config.zovoIpynbview.showProTools" },
+        { "command": "zovoIpynbview.exportNotebookReport", "when": "config.zovoIpynbview.showProTools" },
+        { "command": "zovoIpynbview.zovoPro.auditNotebook", "when": "false" },
+        { "command": "zovoIpynbview.zovoPro.diffNotebooks", "when": "false" },
+        { "command": "zovoIpynbview.zovoPro.exportNotebookReport", "when": "false" },
+        { "command": "zovoIpynbview.zovoTitle.auditNotebook", "when": "false" },
+        { "command": "zovoIpynbview.zovoTitle.diffNotebooks", "when": "false" },
+        { "command": "zovoIpynbview.zovoTitle.exportNotebookReport", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Jupyter Notebook .ipynb View",
+      "properties": {
+        "zovoIpynbview.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Jupyter .ipynb files up to this size open in Jupyter Notebook .ipynb View."
+        },
+        "zovoIpynbview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Notebook cells shown on one page."
+        },
+        "zovoIpynbview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (notebook audit, notebook diff and cell report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoIpynbview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Jupyter notebooks open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoIpynbview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.ipynbview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoIpynbview.start",
+        "title": "Get started with Jupyter Notebook .ipynb View",
+        "description": "Inspect Jupyter .ipynb notebooks offline in VS Code without starting a Python kernel.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Jupyter .ipynb notebook",
+            "description": "Click any .ipynb file in the Explorer, or run Open in Jupyter Notebook .ipynb View.\n[Open the sample analysis.ipynb](command:zovoIpynbview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Jupyter .ipynb notebook open in the viewer showing cells, execution counts, saved outputs and secret hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoIpynbview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
